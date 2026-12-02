@@ -45,6 +45,18 @@ app.get("/", (req, res) => {
   res.send("Product Service is running");
 });
 
+app.get("/api/status/healthz", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
+app.get("/api/status/readyz", (req, res) => {
+  try {
+    res.status(200).json({ status: "ready" });
+  } catch (err) {
+    res.status(503).json({ status: "not ready" });
+  }
+});
+
 app.use("/cart", cartRoutes);
 app.use("/", productRoutes);
 

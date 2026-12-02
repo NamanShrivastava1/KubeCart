@@ -6,8 +6,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "start": "node index.js",
-    "dev": "npx nodemon index.js"
+    "dev": "npx nodemon index.js",
+    "start": "node index.js"
   },
   "keywords": [],
   "author": "",

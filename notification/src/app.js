@@ -12,10 +12,10 @@ app.use(
     genReqId: (req) => {
       const requestId = req.headers["x-request-id"];
 
-      const id = typeof requestId === "string" &&
-        /^[\w-]{1,128}$/.test(requestId)
-        ? requestId
-        : randomUUID();
+      const id =
+        typeof requestId === "string" && /^[\w-]{1,128}$/.test(requestId)
+          ? requestId
+          : randomUUID();
 
       req.headers["x-request-id"] = id;
       return id;
@@ -32,5 +32,17 @@ app.use(
     ],
   }),
 );
+
+app.get("/api/status/healthz", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
+app.get("/api/status/readyz", (req, res) => {
+  try {
+    res.status(200).json({ status: "ready" });
+  } catch (err) {
+    res.status(503).json({ status: "not ready" });
+  }
+});
 
 export default app;

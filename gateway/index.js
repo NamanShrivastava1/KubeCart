@@ -4,10 +4,22 @@ import expressProxy from "express-http-proxy";
 import { config } from "./src/config/config.js";
 import logger from "./src/utils/logger.js";
 
-app.use("/user", expressProxy("http://localhost:3001"));
-app.use("/product", expressProxy("http://localhost:3002"));
-app.use("/notification", expressProxy("http://localhost:3003"));
-app.use("/payment", expressProxy("http://localhost:3004"))
+app.get("/api/status/healthz", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
+app.get("/api/status/readyz", (req, res) => {
+  try {
+    res.status(200).json({ status: "ready" });
+  } catch (err) {
+    res.status(503).json({ status: "not ready" });
+  }
+});
+
+app.use("/user", expressProxy(config.USER_SERVICE_URL));
+app.use("/product", expressProxy(config.PRODUCT_SERVICE_URL));
+app.use("/notification", expressProxy(config.NOTIFICATION_SERVICE_URL));
+app.use("/payment", expressProxy(config.PAYMENT_SERVICE_URL));
 
 const server = app.listen(config.PORT, () => {
   logger.info(
