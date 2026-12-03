@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: product-service
+  labels:
+    app: product
+spec:
+  selector:
+    app: product-service
+  type: ClusterIP
+  ports:
+    - name: product
+      port: 3002
+      targetPort: 3002
