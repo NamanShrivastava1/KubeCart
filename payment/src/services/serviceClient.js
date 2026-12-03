@@ -72,7 +72,7 @@ export const getCartDetails = async (token) => {
 
 export const getUserProfile = async (token) => {
   const result = await requestJson(
-    `${config.USER_SERVICE_URL}/user/profile`,
+    `${config.USER_SERVICE_URL}/profile`,
     token,
     "User service",
   );

@@ -28,15 +28,22 @@ const registerUser = async (req, res) => {
       role,
     });
 
-    publishEvent("user.registered", {
-      eventId: crypto.randomUUID(),
-      eventType: "user.registered",
-      data: {
-        userId: newUser._id.toString(),
-        name: newUser.name,
-        email: newUser.email,
-      },
-    });
+    try {
+      await publishEvent("user.registered", {
+        eventId: crypto.randomUUID(),
+        eventType: "user.registered",
+        data: {
+          userId: newUser._id.toString(),
+          name: newUser.name,
+          email: newUser.email,
+        },
+      });
+    } catch (error) {
+      logger.error(
+        { err: error, userId: newUser._id },
+        "Registration notification could not be queued",
+      );
+    }
 
     const token = jwt.sign(
       {
@@ -57,6 +64,7 @@ const registerUser = async (req, res) => {
       .status(HttpStatusCode.SUCCESS)
       .json({ message: "User created successfully", newUser, token });
   } catch (error) {
+    logger.error({ err: error, requestId: req.id }, "User registration failed");
     res
       .status(HttpStatusCode.INTERNAL_SERVER_ERROR)
       .json({ message: "Internal server error" });
@@ -97,6 +105,7 @@ const loginUser = async (req, res) => {
       .status(HttpStatusCode.SUCCESS)
       .json({ message: "Login successful", user, token });
   } catch (error) {
+    logger.error({ err: error, requestId: req.id }, "User login failed");
     res
       .status(HttpStatusCode.INTERNAL_SERVER_ERROR)
       .json({ message: "Internal server error" });
@@ -114,6 +123,10 @@ const getUserProfile = async (req, res) => {
       user: fetchedUser,
     });
   } catch (error) {
+    logger.error(
+      { err: error, requestId: req.id },
+      "Failed to fetch user profile",
+    );
     res
       .status(HttpStatusCode.INTERNAL_SERVER_ERROR)
       .json({ message: "Internal server error" });

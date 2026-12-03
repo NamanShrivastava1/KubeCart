@@ -10,8 +10,8 @@ export const config = {
   RABBITMQ_URL: process.env.RABBITMQ_URL,
   RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID,
   RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
-  PRODUCT_SERVICE_URL: process.env.PRODUCT_SERVICE_URL.replace(/\/+$/, ""),
-  USER_SERVICE_URL: process.env.USER_SERVICE_URL.replace(/\/+$/, ""),
+  PRODUCT_SERVICE_URL: process.env.PRODUCT_SERVICE_URL?.replace(/\/+$/, ""),
+  USER_SERVICE_URL: process.env.USER_SERVICE_URL?.replace(/\/+$/, ""),
 };
 
 export const validateConfig = () => {
@@ -22,6 +22,8 @@ export const validateConfig = () => {
     "RABBITMQ_URL",
     "RAZORPAY_KEY_ID",
     "RAZORPAY_KEY_SECRET",
+    "PRODUCT_SERVICE_URL",
+    "USER_SERVICE_URL",
   ];
   const missing = required.filter((key) => !config[key]);
 

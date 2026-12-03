@@ -1,5 +1,6 @@
 import cartModel from "../models/cart.model.js";
 import productModel from "../models/product.model.js";
+import logger from "../utils/logger.js";
 
 export const addToCart = async (req, res) => {
   try {
@@ -46,7 +47,7 @@ export const addToCart = async (req, res) => {
       cart,
     });
   } catch (error) {
-    console.error("Add to cart error:", error.message);
+    logger.error({ err: error }, "Add to cart failed");
 
     return res.status(500).json({
       message: "Internal server error",
@@ -93,7 +94,7 @@ export const getCart = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Get cart error:", error.message);
+    logger.error({ err: error }, "Failed to fetch cart");
 
     return res.status(500).json({
       message: "Internal server error",
@@ -140,7 +141,7 @@ export const updateCartItem = async (req, res) => {
       cart,
     });
   } catch (error) {
-    console.error("Update cart error:", error.message);
+    logger.error({ err: error }, "Failed to update cart");
 
     return res.status(500).json({
       message: "Internal server error",
@@ -182,7 +183,7 @@ export const removeFromCart = async (req, res) => {
       cart,
     });
   } catch (error) {
-    console.error("Remove from cart error:", error.message);
+    logger.error({ err: error }, "Failed to remove cart item");
 
     return res.status(500).json({
       message: "Internal server error",
@@ -211,7 +212,7 @@ export const clearCart = async (req, res) => {
       cart,
     });
   } catch (error) {
-    console.error("Clear cart error:", error.message);
+    logger.error({ err: error }, "Failed to clear cart");
 
     return res.status(500).json({
       message: "Internal server error",
