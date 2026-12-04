@@ -1,6 +1,5 @@
 import axios from "axios";
 
-// Vite proxies /api to the KubeCart API Gateway (port 3000).
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || "/api",
   withCredentials: true,

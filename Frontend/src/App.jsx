@@ -13,6 +13,7 @@ import PaymentSuccess from "./pages/PaymentSuccess";
 import SellerPage from "./pages/SellerPage";
 import { fetchProfile } from "./features/authSlice";
 import { fetchCart } from "./features/cartSlice";
+
 function ScrollTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -20,6 +21,7 @@ function ScrollTop() {
   }, [pathname]);
   return null;
 }
+
 function Shell() {
   const dispatch = useDispatch();
   const { token, user } = useSelector((s) => s.auth);

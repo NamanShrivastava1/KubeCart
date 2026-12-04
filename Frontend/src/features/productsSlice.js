@@ -57,6 +57,7 @@ export const deleteProduct = createAsyncThunk(
     }
   },
 );
+
 const slice = createSlice({
   name: "products",
   initialState: {

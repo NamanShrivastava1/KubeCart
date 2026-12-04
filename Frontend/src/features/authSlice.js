@@ -53,6 +53,7 @@ export const logout = createAsyncThunk(
     }
   },
 );
+
 const authSlice = createSlice({
   name: "auth",
   initialState: { user: savedUser, token, loading: false, error: null },

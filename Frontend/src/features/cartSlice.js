@@ -60,6 +60,7 @@ export const clearCart = createAsyncThunk(
     }
   },
 );
+
 const slice = createSlice({
   name: "cart",
   initialState: { items: [], loading: false, error: null },
