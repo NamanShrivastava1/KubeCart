@@ -1,28 +1,75 @@
 apiVersion: skaffold/v4beta13
 kind: Config
+metadata:
+  name: kubecart
 
 build:
+  local:
+    push: false
   tagPolicy:
-    sha256: {}
-
+    inputDigest: {}
   artifacts:
-    - image: user-service:latest
-      context: user-service:latest
+    - image: gateway-service
+      context: gateway
       docker:
         dockerfile: Dockerfile
-      sync:
-        infer:
-          - "src/**"
+      hooks:
+        after:
+          - command:
+              - sh
+              - -c
+              - docker save "$SKAFFOLD_IMAGE" | docker exec -i "$(docker ps --format '{{.Names}}' | grep control-plane | head -1)" ctr -n k8s.io images import -
+
+    - image: user-service
+      context: user
+      docker:
+        dockerfile: Dockerfile
+      hooks:
+        after:
+          - command:
+              - sh
+              - -c
+              - docker save "$SKAFFOLD_IMAGE" | docker exec -i "$(docker ps --format '{{.Names}}' | grep control-plane | head -1)" ctr -n k8s.io images import -
+
+    - image: product-service
+      context: product
+      docker:
+        dockerfile: Dockerfile
+      hooks:
+        after:
+          - command:
+              - sh
+              - -c
+              - docker save "$SKAFFOLD_IMAGE" | docker exec -i "$(docker ps --format '{{.Names}}' | grep control-plane | head -1)" ctr -n k8s.io images import -
+
+    - image: notification-service
+      context: notification
+      docker:
+        dockerfile: Dockerfile
+      hooks:
+        after:
+          - command:
+              - sh
+              - -c
+              - docker save "$SKAFFOLD_IMAGE" | docker exec -i "$(docker ps --format '{{.Names}}' | grep control-plane | head -1)" ctr -n k8s.io images import -
+
+    - image: payment-service
+      context: payment
+      docker:
+        dockerfile: Dockerfile
+      hooks:
+        after:
+          - command:
+              - sh
+              - -c
+              - docker save "$SKAFFOLD_IMAGE" | docker exec -i "$(docker ps --format '{{.Names}}' | grep control-plane | head -1)" ctr -n k8s.io images import -
 
 manifests:
   rawYaml:
-    - k8s/user-deployment.yml
-    - k8s/user-service.yml
-    - k8s/product-deployment.yml
-    - k8s/product-service.yml
-    - k8s/payment-deployment.yml
-    - k8s/payment-service.yml
-    - k8s/notification-deployment.yml
-    - k8s/notification-service.yml
-    - k8s/ingress.yml
-    - k8s/secrets.yml
+    - k8s/*.yml
+
+portForward:
+  - resourceType: service
+    resourceName: gateway-service
+    port: 3000
+    localPort: 3000
